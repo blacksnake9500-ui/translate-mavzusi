@@ -90,6 +90,19 @@ scrollUpBtn?.addEventListener("click", () => {
 scrollDownBtn?.addEventListener("click", () => {
   scrollTarget.scrollBy({ top: 300, behavior: "smooth" });
 });
+
+const introCards = document.querySelectorAll(".intro_card");
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+introCards.forEach((card) => revealObserver.observe(card));
 ///////
 
 run13.addEventListener("click", () => {

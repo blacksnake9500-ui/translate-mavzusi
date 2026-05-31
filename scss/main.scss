@@ -22,6 +22,14 @@ body::-webkit-scrollbar {
     height: 0;
 }
 
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(56, 0, 255, .18), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(255, 223, 0, .16), transparent 18%),
+        linear-gradient(180deg, #080a1b 0%, #0f1332 100%);
+    color: #eef2ff;
+}
+
 //Animatsiyalar
 
 .sc1 {
@@ -110,6 +118,42 @@ body::-webkit-scrollbar {
     }
 }
 
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// @keyframes float {
+
+//     0%,
+//     100% {
+//         top: 0;
+//     }
+
+//     50% {
+//         top: -10px;
+//     }
+// }
+
+// @keyframes pulse {
+
+//     0%,
+//     100% {
+//         box-shadow: 0 0 0 rgba(255, 255, 255, 0.12);
+//     }
+
+//     50% {
+//         box-shadow: 0 0 50px rgba(255, 215, 0, 0.25);
+//     }
+// }
+
 .scroll-controls {
     position: fixed;
     right: 20px;
@@ -137,6 +181,15 @@ body::-webkit-scrollbar {
     background-color: #ffd700;
 }
 
+.scroll-controls {
+    opacity: 0.95;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.scroll-controls:hover {
+    transform: translateY(-3px);
+}
+
 ::selection {
     background-color: gold;
     color: white;
@@ -145,6 +198,7 @@ body::-webkit-scrollbar {
 .container {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 24px;
 }
 
 ul {
@@ -156,31 +210,120 @@ nav {
         padding: 30px 0px;
 
         .typing {
-            // width: 0;
-            // overflow: hidden;
-            // white-space: nowrap;
+            width: 0;
+            overflow: hidden;
+            white-space: nowrap;
             text-align: center;
             color: gold;
-            // animation:
-            //     typing 4s steps(25, end) forwards,
-            //     blink 0.7s infinite;
+            border-right: 2px solid rgba(255, 255, 255, 0.85);
+            animation:
+                typing 2s steps(25, end) forwards,
+                blink 0.7s infinite;
         }
 
-        // @keyframes typing {
-        //     from {
-        //         width: 0;
-        //     }
+        @keyframes typing {
+            from {
+                width: 0;
+            }
 
-        //     to {
-        //         width: 100%;
-        //     }
-        // }
+            to {
+                width: 100%;
+            }
+        }
 
-        // @keyframes blink {
-        //     50% {
-        //         border-color: transparent;
-        //     }
-        // }
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+    }
+}
+
+.hero {
+    padding: 70px 0 20px;
+    position: relative;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.35;
+        z-index: 0;
+    }
+
+    &::before {
+        width: 260px;
+        height: 260px;
+        top: -60px;
+        right: -60px;
+        background: rgba(255, 223, 0, 0.18);
+    }
+
+    &::after {
+        width: 320px;
+        height: 320px;
+        bottom: -80px;
+        left: -40px;
+        background: rgba(56, 0, 255, 0.16);
+    }
+
+    .hero_inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 42px 0;
+        min-height: 220px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 32px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+        animation: fadeInUp 0.9s ease both;
+    }
+
+    .hero_text {
+        max-width: 680px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        margin-bottom: 16px;
+        color: #ffd700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+
+    h2 {
+        font-size: clamp(2.2rem, 4vw, 3.6rem);
+        line-height: 1.05;
+        margin-bottom: 16px;
+        color: #fff;
+    }
+
+    p {
+        max-width: 620px;
+        font-size: 1rem;
+        line-height: 1.8;
+        opacity: 0.88;
+    }
+
+    .hero_badge {
+        align-self: flex-end;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 32px;
+        padding: 18px 28px;
+        backdrop-filter: blur(14px);
+        animation: pulse 3s ease-in-out infinite;
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 25px 80px rgba(56, 0, 255, 0.14);
     }
 }
 
@@ -188,490 +331,849 @@ nav {
     .container {
         padding: 40px 0px;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 50px;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
         animation: slideRight 0.8s ease forwards;
-        flex-direction: column;
+
+        .intro_box,
+        .intro_box2,
+        .intro_box3 {
+            width: 400px;
+            min-height: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+            border-radius: 28px;
+            padding: 22px;
+            backdrop-filter: blur(14px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .intro_box:hover,
+        .intro_box2:hover,
+        .intro_box3:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 100px rgba(0, 0, 0, 0.24);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .intro_card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding: 8px 0;
+            opacity: 0;
+            transform: translateY(26px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .intro_card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro_card h2 {
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            color: #9cff8f;
+        }
+
+        .run {
+            padding: 4px 10px;
+            transform: rotate(180deg);
+            font-size: 20px;
+            background-color: gold;
+            border: none;
+            color: #000;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .run:hover {
+            transform: rotate(180deg);
+            box-shadow: 0 14px 30px rgba(255, 215, 0, 0.35);
+        }
+
+        .cube,
+        .cube1,
+        .cube2,
+        .cube3,
+        .cube4,
+        .cube5,
+        .cube6,
+        .cube7,
+        .cube8,
+        .cube9,
+        .cube10,
+        .cube11,
+        .cube12,
+        .cube13,
+        .cube14,
+        .cube15 {
+            position: relative;
+            top: 0;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #ffd700, #ff9900);
+            border-radius: 5px;
+            box-shadow: 0 20px 50px rgba(255, 200, 0, 0.16);
+            cursor: pointer;
+            transition: transform 0.5s ease, box-shadow 0.3s ease, top 0.3s ease;
+        }
+
+        .intro_box_h1,
+        .intro_box2_h1,
+        .intro_box3_h1 {
+            color: rgb(55, 0, 255);
+        }
+
+        .intro_card_h1,
+        .intro_card_h2,
+        .intro_card_h3,
+        .intro_card_h4 {
+            color: rgb(9, 255, 0);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .intro_card_h1::after,
+        .intro_card_h2::after,
+        .intro_card_h3::after,
+        .intro_card_h4::after {
+            width: 200px;
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: 0.3s;
+            color: white;
+            font-size: 18px;
+            background-color: rgba(0, 0, 0, 0.75);
+            border-radius: 5px;
+            padding: 6px 10px;
+            pointer-events: none;
+        }
+
+        .intro_card_h1:hover::after,
+        .intro_card_h2:hover::after,
+        .intro_card_h3:hover::after,
+        .intro_card_h4:hover::after {
+            opacity: 1;
+            top: 120%;
+        }
 
         .intro_box {
-            width: 400px;
-            border: 2px solid darkblue;
-            height: 450px;
             text-align: center;
-            padding: 10px;
+            padding: 24px 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            gap: 20px;
-
-            .intro_box_h1 {
-                color: rgb(55, 0, 255);
-            }
-
-            .intro_card {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 70px;
-
-                .run {
-                    padding: 1px 5px;
-                    transform: rotate(180deg);
-                    font-size: 20px;
-                    background-color: gold;
-                    border: none;
-                    color: white;
-                    padding-bottom: 2px;
-                    border-radius: 5px;
-                    cursor: pointer;
-                    transition: all .3s ease;
-
-                    &:hover {
-                        transform: scale(1.1) rotate(180deg);
-                    }
-                }
-
-                .intro_card_h1 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform scale 1 dan katta bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
-
-                .intro_card_h2 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform scale 1 dan kichik bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
-
-                .intro_card_h3 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform scale Y bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
-
-                .intro_card_h4 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform scale X bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
-
-                .cube1 {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
-                }
-
-                .cube {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
-                }
-            }
+            gap: 24px;
         }
 
-        .intro_box2 {
-            perspective: 800px;
-            width: 400px;
-            height: 450px;
-            border: 2px solid darkblue;
-            text-align: center;
-            padding: 10px;
+        .intro_box_h1 {
+            color: rgb(55, 0, 255);
+        }
+
+        .intro_card {
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-            gap: 20px;
+            gap: 70px;
 
-            .intro_box2_h1 {
-                color: rgb(55, 0, 255);
+            .run {
+                padding: 1px 5px;
+                transform: rotate(180deg);
+                font-size: 20px;
+                background-color: gold;
+                border: none;
+                color: white;
+                padding-bottom: 2px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all .3s ease;
+
+                &:hover {
+                    transform: rotate(180deg);
+                }
             }
 
-            .intro_card {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 70px;
+            .intro_card_h1 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
 
-                .run {
-                    padding: 1px 5px;
-                    transform: rotate(180deg);
-                    font-size: 20px;
-                    background-color: gold;
-                    border: none;
+                &::after {
+                    content: "Transform scale 1 dan katta bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
                     color: white;
-                    padding-bottom: 2px;
+                    font-size: 18px;
+                    background-color: black;
                     border-radius: 5px;
-                    cursor: pointer;
-                    transition: all .3s ease;
-
-                    &:hover {
-                        transform: scale(1.1) rotate(180deg);
-                    }
                 }
 
-                .intro_card_h1 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
 
-                    &::after {
-                        content: "Transform rotate 135deg  bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
+            .intro_card_h2 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
+                &::after {
+                    content: "Transform scale 1 dan kichik bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
                 }
 
-                .intro_card_h2 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
 
-                    &::after {
-                        content: "Transform rotete X bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
+            .intro_card_h3 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
+                &::after {
+                    content: "Transform scale Y bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
                 }
 
-                .intro_card_h3 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
 
-                    &::after {
-                        content: "Transform rotate Y bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
+            .intro_card_h4 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
+                &::after {
+                    content: "Transform scale X bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
                 }
 
-                .intro_card_h4 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform rotate turn 2 bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
                 }
+            }
 
-                .cube1 {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
-                }
+            .cube1 {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
+            }
 
-                .cube {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
-                }
+            .cube {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
             }
         }
+    }
 
-        .intro_box3 {
-            perspective: 800px;
-            transform-style: preserve-3d;
-            width: 400px;
-            height: 450px;
-            border: 2px solid darkblue;
-            text-align: center;
-            padding: 10px;
+    .intro_box2 {
+        perspective: 800px;
+        width: 400px;
+        height: 450px;
+        border: 2px solid darkblue;
+        text-align: center;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+
+        .intro_box2_h1 {
+            color: rgb(55, 0, 255);
+        }
+
+        .intro_card {
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-            gap: 20px;
+            gap: 70px;
 
-            .intro_box3_h1 {
-                color: rgb(55, 0, 255);
+            .run {
+                padding: 1px 5px;
+                transform: rotate(180deg);
+                font-size: 20px;
+                background-color: gold;
+                border: none;
+                color: white;
+                padding-bottom: 2px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all .3s ease;
+
+                &:hover {
+                    transform: rotate(180deg);
+                }
             }
 
-            .intro_card {
+            .intro_card_h1 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform rotate 135deg  bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h2 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform rotete X bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h3 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform rotate Y bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h4 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform rotate turn 2 bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .cube1 {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
+            }
+
+            .cube {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .intro_box3 {
+        perspective: 800px;
+        transform-style: preserve-3d;
+        width: 400px;
+        height: 450px;
+        border: 2px solid darkblue;
+        text-align: center;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+
+        .intro_box3_h1 {
+            color: rgb(55, 0, 255);
+        }
+
+        .intro_card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 70px;
+
+            .run {
+                padding: 1px 5px;
+                transform: rotate(180deg);
+                font-size: 20px;
+                background-color: gold;
+                border: none;
+                color: white;
+                padding-bottom: 2px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all .3s ease;
+
+                &:hover {
+                    transform: rotate(180deg);
+                }
+            }
+
+            .intro_card_h1 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform translateX bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h2 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform translateY bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h3 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform translate Z bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .intro_card_h4 {
+                color: rgb(9, 255, 0);
+                cursor: pointer;
+                position: relative;
+
+                &::after {
+                    content: "Transform translate 30 30 bo'lsa";
+                    width: 200px;
+                    position: absolute;
+                    left: 50%;
+                    top: 100%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    transition: 0.3s;
+                    color: white;
+                    font-size: 18px;
+                    background-color: black;
+                    border-radius: 5px;
+                }
+
+                &:hover::after {
+                    opacity: 1;
+                    top: 120%;
+                }
+            }
+
+            .cube1 {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
+            }
+
+            .cube {
+                width: 50px;
+                height: 50px;
+                background-color: gold;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding: 40px 0 10px;
+
+        .hero_inner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 28px 18px;
+            gap: 18px;
+        }
+
+        .hero_badge {
+            width: 100%;
+            text-align: center;
+            align-self: center;
+        }
+    }
+
+    .intro {
+        .container {
+            display: flex;
+            padding: 24px 0;
+            gap: 30px;
+            flex-direction: column;
+            align-items: center;
+
+            .intro_box3 {
+                perspective: 800px;
+                transform-style: preserve-3d;
+                width: 400px;
+                height: 450px;
+                border: 2px solid darkblue;
+                text-align: center;
+                padding: 10px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 70px;
+                flex-direction: column;
+                gap: 20px;
 
-                .run {
-                    padding: 1px 5px;
-                    transform: rotate(180deg);
-                    font-size: 20px;
-                    background-color: gold;
-                    border: none;
-                    color: white;
-                    padding-bottom: 2px;
-                    border-radius: 5px;
-                    cursor: pointer;
-                    transition: all .3s ease;
-
-                    &:hover {
-                        transform: scale(1.1) rotate(180deg);
-                    }
+                .intro_box3_h1 {
+                    color: rgb(55, 0, 255);
                 }
 
-                .intro_card_h1 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                .intro_card {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 70px;
 
-                    &::after {
-                        content: "Transform translateX bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
+                    .run {
+                        padding: 1px 5px;
+                        transform: rotate(180deg);
+                        font-size: 20px;
+                        background-color: gold;
+                        border: none;
                         color: white;
-                        font-size: 18px;
-                        background-color: black;
+                        padding-bottom: 2px;
                         border-radius: 5px;
+                        cursor: pointer;
+                        transition: all .3s ease;
+
+                        &:hover {
+                            transform: rotate(180deg);
+                        }
                     }
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
+                    .intro_card_h1 {
+                        color: rgb(9, 255, 0);
+                        cursor: pointer;
+                        position: relative;
 
-                .intro_card_h2 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                        &::after {
+                            content: "Transform translateX bo'lsa";
+                            width: 200px;
+                            position: absolute;
+                            left: 50%;
+                            top: 100%;
+                            transform: translateX(-50%);
+                            opacity: 0;
+                            transition: 0.3s;
+                            color: white;
+                            font-size: 18px;
+                            background-color: black;
+                            border-radius: 5px;
+                        }
 
-                    &::after {
-                        content: "Transform translateY bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
-                    }
-
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
-                    }
-                }
-
-                .intro_card_h3 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
-
-                    &::after {
-                        content: "Transform translate Z bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
+                        &:hover::after {
+                            opacity: 1;
+                            top: 120%;
+                        }
                     }
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
+                    .intro_card_h2 {
+                        color: rgb(9, 255, 0);
+                        cursor: pointer;
+                        position: relative;
+
+                        &::after {
+                            content: "Transform translateY bo'lsa";
+                            width: 200px;
+                            position: absolute;
+                            left: 50%;
+                            top: 100%;
+                            transform: translateX(-50%);
+                            opacity: 0;
+                            transition: 0.3s;
+                            color: white;
+                            font-size: 18px;
+                            background-color: black;
+                            border-radius: 5px;
+                        }
+
+                        &:hover::after {
+                            opacity: 1;
+                            top: 120%;
+                        }
                     }
-                }
 
-                .intro_card_h4 {
-                    color: rgb(9, 255, 0);
-                    cursor: pointer;
-                    position: relative;
+                    .intro_card_h3 {
+                        color: rgb(9, 255, 0);
+                        cursor: pointer;
+                        position: relative;
 
-                    &::after {
-                        content: "Transform translate 30 30 bo'lsa";
-                        width: 200px;
-                        position: absolute;
-                        left: 50%;
-                        top: 100%;
-                        transform: translateX(-50%);
-                        opacity: 0;
-                        transition: 0.3s;
-                        color: white;
-                        font-size: 18px;
-                        background-color: black;
-                        border-radius: 5px;
+                        &::after {
+                            content: "Transform translate Z bo'lsa";
+                            width: 200px;
+                            position: absolute;
+                            left: 50%;
+                            top: 100%;
+                            transform: translateX(-50%);
+                            opacity: 0;
+                            transition: 0.3s;
+                            color: white;
+                            font-size: 18px;
+                            background-color: black;
+                            border-radius: 5px;
+                        }
+
+                        &:hover::after {
+                            opacity: 1;
+                            top: 120%;
+                        }
                     }
 
-                    &:hover::after {
-                        opacity: 1;
-                        top: 120%;
+                    .intro_card_h4 {
+                        color: rgb(9, 255, 0);
+                        cursor: pointer;
+                        position: relative;
+
+                        &::after {
+                            content: "Transform translate 30 30 bo'lsa";
+                            width: 200px;
+                            position: absolute;
+                            left: 50%;
+                            top: 100%;
+                            transform: translateX(-50%);
+                            opacity: 0;
+                            transition: 0.3s;
+                            color: white;
+                            font-size: 18px;
+                            background-color: black;
+                            border-radius: 5px;
+                        }
+
+                        &:hover::after {
+                            opacity: 1;
+                            top: 120%;
+                        }
                     }
-                }
 
-                .cube1 {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
-                }
+                    .cube1 {
+                        width: 50px;
+                        height: 50px;
+                        background-color: gold;
+                        cursor: pointer;
+                    }
 
-                .cube {
-                    width: 50px;
-                    height: 50px;
-                    background-color: gold;
-                    cursor: pointer;
+                    .cube {
+                        width: 50px;
+                        height: 50px;
+                        background-color: gold;
+                        cursor: pointer;
+                    }
                 }
             }
+
+            .intro_card {
+                width: 100%;
+            }
+
+
+
+            .run,
+            .cube,
+            .cube1,
+            .cube2,
+            .cube3,
+            .cube4,
+            .cube5,
+            .cube6,
+            .cube7,
+            .cube8,
+            .cube9,
+            .cube10,
+            .cube11,
+            .cube12,
+            .cube13,
+            .cube14,
+            .cube15 {
+                width: 48px;
+                height: 48px;
+            }
+
+            .run {
+                transform: rotate(0deg);
+            }
+
+            .intro_card h2 {
+                text-align: center;
+            }
+
         }
+    }
+
+    .scroll-controls {
+        right: 12px;
+        bottom: 12px;
     }
 }

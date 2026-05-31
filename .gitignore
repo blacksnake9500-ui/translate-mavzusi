@@ -1,0 +1,21 @@
+# Kutubxonalar (Eng muhimi, buni yuklamaslik kerak)
+node_modules/
+
+# Maxfiy ma'lumotlar va muhit o'zgaruvchilari
+.env
+.env.local
+
+# Tizim va VS Code fayllari
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Log fayllar
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Qurilish (Build) natijalari
+dist/
+build/
