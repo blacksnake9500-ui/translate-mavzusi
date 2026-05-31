@@ -4,6 +4,136 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Inter", sans-serif;
+  transition: all 0.3s ease;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.sc1 {
+  transform: scale(1.3);
+  transition: all 0.3s ease;
+}
+
+.sc2 {
+  transform: scale(0.7);
+}
+
+.scy {
+  transform: scaleY(1.4);
+}
+
+.scx {
+  transform: scaleX(1.4);
+}
+
+.rt {
+  transform: rotate(135deg);
+}
+
+.rtx {
+  transform: rotateX(180deg);
+}
+
+.rty {
+  transform: rotateY(180deg);
+}
+
+.wrapper {
+  perspective: 800px;
+}
+
+.rtt {
+  transform: rotateX(2turn);
+  transform-style: preserve-3d;
+}
+
+.trx {
+  transform: translateX(30px);
+}
+
+.try {
+  transform: translateY(30px);
+}
+
+.trz {
+  transform: translateY(-30px);
+}
+
+.trm {
+  transform: translate(30px, 30px);
+}
+
+.skx {
+  transform: skewX(20deg);
+}
+
+.sky {
+  transform: skewY(20deg);
+}
+
+.skxy {
+  transform: skew(20deg, 20deg);
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.scroll-controls {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 999;
+}
+
+.scroll-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: gold;
+  color: #000;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.scroll-btn:hover {
+  transform: translateY(-2px);
+  background-color: #ffd700;
+}
+
+::-moz-selection {
+  background-color: gold;
+  color: white;
+}
+
+::selection {
+  background-color: gold;
+  color: white;
 }
 
 .container {
@@ -18,20 +148,440 @@ ul {
 nav .container {
   padding: 30px 0px;
 }
-nav .container .gradient-title {
-  font-size: 70px;
-  font-weight: bold;
-  background: linear-gradient(90deg, #ff0000, #ff9900, #00ff00, #00ffff, #ff00ff);
-  background-size: 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientMove 5s linear infinite;
+nav .container .typing {
+  text-align: center;
+  color: gold;
 }
-@keyframes gradientMove {
-  0% {
-    background-position: 0%;
-  }
-  100% {
-    background-position: 300%;
-  }
-}/*# sourceMappingURL=main.css.map */
+
+.intro .container {
+  padding: 40px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  animation: slideRight 0.8s ease forwards;
+  flex-direction: column;
+}
+.intro .container .intro_box {
+  width: 400px;
+  border: 2px solid darkblue;
+  height: 450px;
+  text-align: center;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.intro .container .intro_box .intro_box_h1 {
+  color: rgb(55, 0, 255);
+}
+.intro .container .intro_box .intro_card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+}
+.intro .container .intro_box .intro_card .run {
+  padding: 1px 5px;
+  transform: rotate(180deg);
+  font-size: 20px;
+  background-color: gold;
+  border: none;
+  color: white;
+  padding-bottom: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.intro .container .intro_box .intro_card .run:hover {
+  transform: scale(1.1) rotate(180deg);
+}
+.intro .container .intro_box .intro_card .intro_card_h1 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box .intro_card .intro_card_h1::after {
+  content: "Transform scale 1 dan katta bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box .intro_card .intro_card_h1:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box .intro_card .intro_card_h2 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box .intro_card .intro_card_h2::after {
+  content: "Transform scale 1 dan kichik bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box .intro_card .intro_card_h2:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box .intro_card .intro_card_h3 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box .intro_card .intro_card_h3::after {
+  content: "Transform scale Y bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box .intro_card .intro_card_h3:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box .intro_card .intro_card_h4 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box .intro_card .intro_card_h4::after {
+  content: "Transform scale X bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box .intro_card .intro_card_h4:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box .intro_card .cube1 {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+}
+.intro .container .intro_box .intro_card .cube {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+}
+.intro .container .intro_box2 {
+  perspective: 800px;
+  width: 400px;
+  height: 450px;
+  border: 2px solid darkblue;
+  text-align: center;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.intro .container .intro_box2 .intro_box2_h1 {
+  color: rgb(55, 0, 255);
+}
+.intro .container .intro_box2 .intro_card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+}
+.intro .container .intro_box2 .intro_card .run {
+  padding: 1px 5px;
+  transform: rotate(180deg);
+  font-size: 20px;
+  background-color: gold;
+  border: none;
+  color: white;
+  padding-bottom: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.intro .container .intro_box2 .intro_card .run:hover {
+  transform: scale(1.1) rotate(180deg);
+}
+.intro .container .intro_box2 .intro_card .intro_card_h1 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h1::after {
+  content: "Transform rotate 135deg  bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h1:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h2 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h2::after {
+  content: "Transform rotete X bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h2:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h3 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h3::after {
+  content: "Transform rotate Y bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h3:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h4 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h4::after {
+  content: "Transform rotate turn 2 bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box2 .intro_card .intro_card_h4:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box2 .intro_card .cube1 {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+}
+.intro .container .intro_box2 .intro_card .cube {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+}
+.intro .container .intro_box3 {
+  perspective: 800px;
+  transform-style: preserve-3d;
+  width: 400px;
+  height: 450px;
+  border: 2px solid darkblue;
+  text-align: center;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.intro .container .intro_box3 .intro_box3_h1 {
+  color: rgb(55, 0, 255);
+}
+.intro .container .intro_box3 .intro_card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+}
+.intro .container .intro_box3 .intro_card .run {
+  padding: 1px 5px;
+  transform: rotate(180deg);
+  font-size: 20px;
+  background-color: gold;
+  border: none;
+  color: white;
+  padding-bottom: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.intro .container .intro_box3 .intro_card .run:hover {
+  transform: scale(1.1) rotate(180deg);
+}
+.intro .container .intro_box3 .intro_card .intro_card_h1 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h1::after {
+  content: "Transform translateX bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h1:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h2 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h2::after {
+  content: "Transform translateY bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h2:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h3 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h3::after {
+  content: "Transform translate Z bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h3:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h4 {
+  color: rgb(9, 255, 0);
+  cursor: pointer;
+  position: relative;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h4::after {
+  content: "Transform translate 30 30 bo'lsa";
+  width: 200px;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.3s;
+  color: white;
+  font-size: 18px;
+  background-color: black;
+  border-radius: 5px;
+}
+.intro .container .intro_box3 .intro_card .intro_card_h4:hover::after {
+  opacity: 1;
+  top: 120%;
+}
+.intro .container .intro_box3 .intro_card .cube1 {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+}
+.intro .container .intro_box3 .intro_card .cube {
+  width: 50px;
+  height: 50px;
+  background-color: gold;
+  cursor: pointer;
+} /*# sourceMappingURL=main.css.map */
